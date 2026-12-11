@@ -75,6 +75,41 @@
     <script src="_content/nkast.Wasm.XR/js/XR.10.0.3.js"></script>
 
     <script>
+        // Saves: offers text as a file to keep on disk.
+        window.finderDownloadText = function (name, text)
+        {
+            var url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = name;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        };
+
+        // Opens the browser's file picker for one text file and resolves with its text, or null if none was chosen.
+        window.finderPickTextFile = function ()
+        {
+            return new Promise(function (resolve)
+            {
+                var input = document.createElement('input');
+                input.type = 'file';
+                input.accept = '.json,application/json';
+                input.onchange = function ()
+                {
+                    var file = input.files && input.files[0];
+                    if (!file) { resolve(null); return; }
+                    var reader = new FileReader();
+                    reader.onload = function () { resolve(String(reader.result)); };
+                    reader.onerror = function () { resolve(null); };
+                    reader.readAsText(file);
+                };
+                input.addEventListener('cancel', function () { resolve(null); });
+                input.click();
+            });
+        };
+
         function tickJS()
         {
             window.theInstance.invokeMethod('TickDotNet');
