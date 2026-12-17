@@ -110,6 +110,44 @@
             });
         };
 
+        // Touch: reports the fingers on the screen to the game. Each read gives "1" (a touch screen) or "0", then
+        // "id,x,y,began,down" for every finger that is down or changed since the last read, in canvas pixels. A finger that
+        // touched and lifted between two reads is still reported once, so a quick tap isn't lost.
+        (function ()
+        {
+            var report = {};
+            var coarse = navigator.maxTouchPoints > 0 && window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+            function point(e)
+            {
+                var canvas = document.getElementById('theCanvas');
+                var rect = canvas.getBoundingClientRect();
+                return { x: (e.clientX - rect.left) * canvas.width / rect.width, y: (e.clientY - rect.top) * canvas.height / rect.height };
+            }
+            function note(e, began, down)
+            {
+                var p = point(e);
+                var r = report[e.pointerId] || (report[e.pointerId] = { began: false, down: true });
+                r.x = p.x; r.y = p.y;
+                if (began) r.began = true;
+                r.down = down;
+            }
+            window.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'touch') return; e.preventDefault(); note(e, true, true); }, { passive: false });
+            window.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch' && report[e.pointerId] && report[e.pointerId].down) note(e, false, true); });
+            window.addEventListener('pointerup', function (e) { if (e.pointerType === 'touch') note(e, false, false); });
+            window.addEventListener('pointercancel', function (e) { if (e.pointerType === 'touch') note(e, false, false); });
+            window.finderTouches = function ()
+            {
+                var out = [coarse ? '1' : '0'];
+                for (var id in report)
+                {
+                    var r = report[id];
+                    out.push(id + ',' + Math.round(r.x) + ',' + Math.round(r.y) + ',' + (r.began ? 1 : 0) + ',' + (r.down ? 1 : 0));
+                    if (!r.down) delete report[id]; else r.began = false;
+                }
+                return out.join(';');
+            };
+        })();
+
         function tickJS()
         {
             window.theInstance.invokeMethod('TickDotNet');
