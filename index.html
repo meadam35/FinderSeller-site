@@ -148,10 +148,36 @@
             };
         })();
 
-        function tickJS()
+        // Controllers: reports every connected one to the game, as "buttons|left trigger,right trigger|x,y" joined by ";"
+        // (read by PadReport in Game.Core). Asked each frame, so it doesn't matter when a controller was connected.
+        // One the browser doesn't know (no "standard" layout) is left out, since its buttons could be in any order.
+        window.finderPads = function ()
         {
-            window.theInstance.invokeMethod('TickDotNet');
+            var pads;
+            try { pads = navigator.getGamepads ? navigator.getGamepads() : []; }
+            catch (e) { return ''; } // a page that embeds the game can forbid controllers
+            var out = [];
+            for (var i = 0; i < pads.length; i++)
+            {
+                var p = pads[i];
+                if (!p || !p.connected || p.mapping !== 'standard') continue;
+                var buttons = '';
+                for (var b = 0; b < p.buttons.length; b++) buttons += p.buttons[b].pressed ? '1' : '0';
+                var trigger = function (n) { return p.buttons[n] ? p.buttons[n].value.toFixed(3) : '0'; };
+                out.push(buttons + '|' + trigger(6) + ',' + trigger(7) + '|' + (p.axes[0] || 0).toFixed(3) + ',' + (p.axes[1] || 0).toFixed(3));
+            }
+            return out.join(';');
+        };
+
+        // The game runs once per screen frame, but at most 60 times a second, so a fast screen (120 or 144 Hz) doesn't
+        // cost more. A frame up to 4 ms early still counts, since frames don't come at exact times.
+        var frameGap = 1000 / 60, nextFrame = 0;
+        function tickJS(now)
+        {
             window.requestAnimationFrame(tickJS);
+            if (now < nextFrame - 4) return;
+            nextFrame = Math.max(nextFrame, now - frameGap) + frameGap;
+            window.theInstance.invokeMethod('TickDotNet', now);
         }
 
         window.initRenderJS = (instance) =>
