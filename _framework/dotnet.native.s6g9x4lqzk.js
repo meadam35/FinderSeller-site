@@ -5267,6 +5267,7 @@ var _mono_aot_Xna_Framework_XR_get_method = Module['_mono_aot_Xna_Framework_XR_g
 var _mono_aot_StbTrueTypeSharp_get_method = Module['_mono_aot_StbTrueTypeSharp_get_method'] = (a0) => (_mono_aot_StbTrueTypeSharp_get_method = Module['_mono_aot_StbTrueTypeSharp_get_method'] = wasmExports['mono_aot_StbTrueTypeSharp_get_method'])(a0);
 var _sinf = Module['_sinf'] = (a0) => (_sinf = Module['_sinf'] = wasmExports['sinf'])(a0);
 var _cosf = Module['_cosf'] = (a0) => (_cosf = Module['_cosf'] = wasmExports['cosf'])(a0);
+var _powf = Module['_powf'] = (a0, a1) => (_powf = Module['_powf'] = wasmExports['powf'])(a0, a1);
 var _mono_aot_Game_Core_get_method = Module['_mono_aot_Game_Core_get_method'] = (a0) => (_mono_aot_Game_Core_get_method = Module['_mono_aot_Game_Core_get_method'] = wasmExports['mono_aot_Game_Core_get_method'])(a0);
 var _mono_aot_Game_Client_get_method = Module['_mono_aot_Game_Client_get_method'] = (a0) => (_mono_aot_Game_Client_get_method = Module['_mono_aot_Game_Client_get_method'] = wasmExports['mono_aot_Game_Client_get_method'])(a0);
 var _mono_aot_System_Collections_Concurrent_get_method = Module['_mono_aot_System_Collections_Concurrent_get_method'] = (a0) => (_mono_aot_System_Collections_Concurrent_get_method = Module['_mono_aot_System_Collections_Concurrent_get_method'] = wasmExports['mono_aot_System_Collections_Concurrent_get_method'])(a0);
@@ -5337,7 +5338,6 @@ var _sinhf = Module['_sinhf'] = (a0) => (_sinhf = Module['_sinhf'] = wasmExports
 var _tanf = Module['_tanf'] = (a0) => (_tanf = Module['_tanf'] = wasmExports['tanf'])(a0);
 var _tanhf = Module['_tanhf'] = (a0) => (_tanhf = Module['_tanhf'] = wasmExports['tanhf'])(a0);
 var _atan2f = Module['_atan2f'] = (a0, a1) => (_atan2f = Module['_atan2f'] = wasmExports['atan2f'])(a0, a1);
-var _powf = Module['_powf'] = (a0, a1) => (_powf = Module['_powf'] = wasmExports['powf'])(a0, a1);
 var _fmaf = Module['_fmaf'] = (a0, a1, a2) => (_fmaf = Module['_fmaf'] = wasmExports['fmaf'])(a0, a1, a2);
 var _mono_jiterp_get_polling_required_address = Module['_mono_jiterp_get_polling_required_address'] = () => (_mono_jiterp_get_polling_required_address = Module['_mono_jiterp_get_polling_required_address'] = wasmExports['mono_jiterp_get_polling_required_address'])();
 var _mono_jiterp_prof_enter = Module['_mono_jiterp_prof_enter'] = (a0, a1) => (_mono_jiterp_prof_enter = Module['_mono_jiterp_prof_enter'] = wasmExports['mono_jiterp_prof_enter'])(a0, a1);
